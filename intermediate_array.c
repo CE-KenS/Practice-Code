@@ -2,7 +2,7 @@
 Date: 04.03.2026
 Author: Ken Sutter
 Program: intermediate_array
-Description: Intermediate array creation and manipulation
+Description: Intermediate array creation and manipulation. Pointer basics as well.
 */
 
 #include <stdio.h>
@@ -15,7 +15,7 @@ void dub_array_values(int array[], int len);
 void swap(int *a, int *b);
 void reverse_array(int array[], int len);
 void print_array_ptr(int *array, int len);
-
+void print_array_add(int *array, int len);
 
 int main(void) 
 {
@@ -61,6 +61,13 @@ int main(void)
 
     printf("The values of the array using pointers: ");
     print_array_ptr(array, 5);
+    printf("\n");
+
+    printf("The addresses of each array element = ");
+    print_array_add(array, 5);
+    printf("\n");
+
+
 
 
 
@@ -126,3 +133,13 @@ void print_array_ptr(int *array, int len)
     printf("\n");
 }
 
+void print_array_add(int *array, int len)
+{
+    int *ptr = array;
+
+    for (int i = 0; i < len; i++)
+    {
+        printf("%p ", ptr);
+        ptr++;
+    }
+}
