@@ -16,6 +16,7 @@ void swap(int *a, int *b);
 void reverse_array(int array[], int len);
 void print_array_ptr(int *array, int len);
 void print_array_add(int *array, int len);
+int max_ptr(int *array, int len);
 
 int main(void) 
 {
@@ -61,15 +62,17 @@ int main(void)
 
     printf("The values of the array using pointers: ");
     print_array_ptr(array, 5);
-    printf("\n");
+    
 
     printf("The addresses of each array element = ");
     print_array_add(array, 5);
     printf("\n");
-
-
-
-
+    
+    
+    int max = max_ptr(array, 5);
+    printf("max value with pointer = %d", max);
+    printf("\n");
+    
 
 
     return 0;
@@ -142,4 +145,19 @@ void print_array_add(int *array, int len)
         printf("%p ", ptr);
         ptr++;
     }
+}
+
+int max_ptr(int *array, int len)
+{
+    int *ptr = array;
+    int max = array[0];
+    for (int i = 0; i < len; i++)
+    {
+        if (max < *ptr)
+        {
+        max = *ptr;
+        }
+        ptr++;
+    }
+    return max;
 }
